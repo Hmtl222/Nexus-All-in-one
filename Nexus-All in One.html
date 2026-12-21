@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexus All in One — всё важное в одном окне</title>
+<meta name="claude:search" content="Лендинг Nexus All in One: сервис для задач, заметок, финансов, календаря, привычек и целей с веб-версией, приложением и Telegram-ботом. Мокап интерфейса, сравнение с шестью приложениями, тарифы Freemium, SWOT-анализ, команда из IT Step Academy в Баку, связь с менеджером и форма раннего доступа.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg:#0f1520; --bg2:#141b29; --card:#182132; --line:#27324a;
+  --text:#eaf0fb; --muted:#98a6c0; --accent:#3b82f6; --accent-text:#ffffff;
+  --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:70px; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 Onest,system-ui,sans-serif; }
+h1,h2,h3,h4,p { margin:0; }
+h1,h2,h3 { line-height:1.15; font-weight:700; }
+h2 { font-size:clamp(26px,4vw,38px); max-width:22ch; }
+h3 { font-size:18px; }
+a { color:inherit; text-decoration:none; }
+section { padding:80px 22px; }
+.wrap { max-width:1080px; margin:0 auto; }
+.alt { background:var(--bg2); }
+.lead, .card p, .team p { color:var(--muted); }
+.lead { margin-top:16px; max-width:56ch; }
+
+.btn { display:inline-block; padding:13px 22px; border:1px solid var(--line); border-radius:10px; font:inherit; font-weight:600; color:var(--text); background:none; cursor:pointer; }
+.btn.main { background:var(--accent); color:var(--accent-text); border-color:transparent; }
+.btn:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+.card, .plan, .team div, .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+.card p, .team p { margin-top:8px; font-size:15px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:36px; }
+.team { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:32px; }
+
+
+nav { position:sticky; top:0; z-index:9; display:flex; justify-content:space-between; align-items:center; padding:12px 22px; background:var(--bg); border-bottom:1px solid var(--line); }
+nav img { width:36px; height:36px; object-fit:contain; border-radius:8px; vertical-align:middle; margin-right:10px; }
+nav b { font-size:19px; }
+nav .links a { margin-right:20px; color:var(--muted); font-size:15px; }
+nav .links a:hover { color:var(--text); }
+nav .btn { padding:9px 18px; font-size:15px; }
+
+
+.hero { text-align:center; padding-top:70px; }
+.hero h1 { font-size:clamp(32px,6vw,60px); max-width:16ch; margin:0 auto; }
+.hero h1 span { color:var(--accent); }
+.hero .lead { margin:22px auto 0; font-size:19px; }
+.hero .btn { margin:30px 5px 0; }
+.tags span { display:inline-block; margin:20px 4px 0; padding:4px 14px; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-size:14px; }
+
+
+.app { max-width:920px; margin:50px auto 0; display:grid; grid-template-columns:160px 1fr; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+.side { padding:16px 12px; background:var(--bg2); border-right:1px solid var(--line); font-size:14px; color:var(--muted); }
+.side div { padding:8px 10px; border-radius:8px; }
+.side .on { background:var(--card); color:var(--text); }
+.main-area { padding:18px; display:grid; grid-template-columns:1.3fr 1fr; gap:14px; }
+.box { background:var(--bg2); padding:16px; font-size:14px; border-radius:12px; }
+.box h4 { margin-bottom:10px; font-size:14px; }
+.box p { color:var(--muted); padding:3px 0; }
+.box .done { text-decoration:line-through; }
+.sum { font-size:24px; font-weight:700; color:var(--text); }
+.bar { height:8px; margin-top:8px; background:var(--line); border-radius:9px; }
+.bar i { display:block; width:64%; height:100%; background:var(--accent); border-radius:9px; }
+
+
+.chips span { display:inline-block; margin:10px 8px 0 0; padding:8px 12px; border:1px dashed var(--muted); border-radius:10px; font-size:14px; color:var(--muted); }
+.chaos span:nth-child(odd) { transform:rotate(-2deg); }
+.chaos span:nth-child(even) { transform:rotate(2deg); }
+.order { border-color:var(--accent); }
+.order span { border:1px solid var(--accent); color:var(--text); }
+
+
+.plan { padding:30px; }
+.plan.pro { border:2px solid var(--accent); }
+.price { font-size:30px; font-weight:700; margin:12px 0; }
+.price small { display:block; font-size:14px; font-weight:400; color:var(--muted); }
+.plan ul { padding-left:20px; margin:16px 0 24px; }
+.plan li { margin-bottom:8px; color:var(--muted); font-size:15px; list-style:"✓  "; }
+.plan .btn { width:100%; text-align:center; }
+
+
+.road { display:flex; margin-top:28px; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.road div { flex:1; padding:16px 18px; border-right:1px solid var(--line); color:var(--muted); font-size:15px; }
+.road div:last-child { border:0; }
+.road b { display:block; color:var(--text); }
+
+
+.swot-card { border-top:3px solid var(--line); }
+.swot-card.s { border-top-color:var(--ok); }
+.swot-card.w { border-top-color:var(--warn); }
+.swot-card.o { border-top-color:var(--accent); }
+.swot-card.t { border-top-color:var(--bad); }
+.swot-card h3 { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.swot-badge { font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+.swot-list { list-style:none; padding:0; margin:16px 0 0; }
+.swot-list li { margin-bottom:12px; font-size:15px; color:var(--muted); line-height:1.5; }
+.swot-list li:last-child { margin-bottom:0; }
+.swot-list b { color:var(--text); font-weight:600; }
+
+
+.contact-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:24px; margin-top:36px; align-items:start; }
+.contact-actions { display:flex; flex-direction:column; gap:12px; margin-top:20px; }
+.contact-actions .btn { text-align:center; }
+.field { margin-bottom:14px; }
+.field label { display:block; font-size:14px; color:var(--muted); margin-bottom:6px; }
+input, textarea { width:100%; padding:13px 16px; background:var(--bg2); color:var(--text); border:1px solid var(--line); border-radius:10px; font:inherit; }
+textarea { min-height:110px; resize:vertical; }
+
+
+.final { text-align:center; }
+.final h2 { margin:0 auto; }
+.final .lead { margin:16px auto 0; }
+.final form { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:28px; }
+.final input { width:min(320px,100%); margin:0; background:var(--card); }
+.status-msg { min-height:1.6em; margin-top:14px; color:var(--accent); font-size:15px; }
+
+footer { padding:26px; text-align:center; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+
+@media (max-width:860px) {
+  section { padding:60px 22px; }
+  .links, .side { display:none; }
+  .app, .main-area, .grid2, .contact-grid { grid-template-columns:1fr; }
+  .grid3, .team { grid-template-columns:1fr 1fr; }
+  .road { flex-direction:column; }
+  .road div { border-right:0; border-bottom:1px solid var(--line); }
+}
+@media (max-width:560px) { .grid3, .team { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div><img src="data:image/jpeg;base64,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" alt=""><b>Nexus</b></div>
+  <div class="links">
+    <a href="#modules">Возможности</a>
+    <a href="#devices">Устройства</a>
+    <a href="#pricing">Тарифы</a>
+    <a href="#swot">SWOT</a>
+    <a href="#team">Команда</a>
+    <a href="#contact">Связаться</a>
+  </div>
+  <a class="btn main" href="#start">Ранний доступ</a>
+</nav>
+
+
+<section class="hero">
+  <h1>Порядок в делах без <span>десятка приложений</span></h1>
+  <p class="lead">Задачи, заметки, финансы, календарь, привычки и цели в одном окне. Работает в браузере, на телефоне и в Telegram.</p>
+  <a class="btn main" href="#start">Попробовать бесплатно</a>
+  <a class="btn" href="#contact">Связаться с менеджером</a>
+  <div class="tags"><span>Веб-сервис</span><span>Мобильное приложение</span><span>Telegram-бот</span></div>
+
+  <div class="app">
+    <div class="side"><div class="on">Сегодня</div><div>Задачи</div><div>Заметки</div><div>Финансы</div><div>Календарь</div><div>Привычки</div><div>Цели</div></div>
+    <div class="main-area">
+      <div class="box"><h4>Задачи на сегодня</h4>
+        <p class="done">✓ Сдать проект по Arduino</p><p>○ Купить продукты</p><p>○ Созвон с командой, 18:00</p><p>○ Оплатить интернет</p></div>
+      <div class="box"><h4>Бюджет месяца</h4><p class="sum">412 ₼</p><p>осталось из 600 ₼</p></div>
+      <div class="box"><h4>Привычка: читать 20 минут</h4><p>5 дней подряд</p></div>
+      <div class="box"><h4>Цель: накопить на ноутбук</h4><div class="bar"><i></i></div><p>64%, осталось 3 месяца</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <h2>Хватит переключаться между 6 приложениями</h2>
+    <p class="lead">Список дел в одном месте, расходы в другом, заметки в третьем. Из-за этого что-то всегда теряется.</p>
+    <div class="grid2">
+      <div class="card chaos chips"><h3>Сейчас</h3><p>Шесть иконок, шесть аккаунтов, ноль общей картины.</p>
+        <span>Задачи</span><span>Заметки</span><span>Расходы</span><span>Календарь</span><span>Привычки</span><span>Цели</span></div>
+      <div class="card order chips"><h3>С Nexus</h3><p>Одно окно, один аккаунт, всё связано между собой.</p>
+        <span>Задачи</span><span>Заметки</span><span>Финансы</span><span>Календарь</span><span>Привычки</span><span>Цели</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="modules" class="alt">
+  <div class="wrap">
+    <h2>Всё, что нужно, уже внутри</h2>
+    <div class="grid3">
+      <div class="card"><h3>Задачи</h3><p>Списки, сроки и приоритеты для учёбы, работы и дома.</p></div>
+      <div class="card"><h3>Заметки</h3><p>Конспекты и идеи, которые можно привязать к задаче или цели.</p></div>
+      <div class="card"><h3>Финансы</h3><p>Доходы, расходы и лимиты по категориям без таблиц.</p></div>
+      <div class="card"><h3>Календарь</h3><p>Расписание занятий, встречи и дедлайны на одной сетке.</p></div>
+      <div class="card"><h3>Привычки</h3><p>Отметки по дням и серии, чтобы не бросить на второй неделе.</p></div>
+      <div class="card"><h3>Личные цели</h3><p>Большая цель разбивается на шаги, прогресс виден сразу.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Общие пространства</h3>
+      <p>Семейный список покупок, общий бюджет, командные задачи. Все видят изменения сразу.</p></div>
+  </div>
+</section>
+
+
+<section id="devices">
+  <div class="wrap">
+    <h2>Один аккаунт на всех устройствах</h2>
+    <p class="lead">Запишите задачу в Telegram, а на компьютере она уже в списке. Облачная синхронизация работает за секунды.</p>
+    <div class="grid3">
+      <div class="card"><h3>Веб-сервис</h3><p>Планирование и разбор недели на большом экране.</p></div>
+      <div class="card"><h3>Мобильное приложение</h3><p>Всё под рукой: от покупок до отметки привычки.</p></div>
+      <div class="card"><h3>Telegram-бот</h3><p>Добавляйте дела и траты сообщением.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <h2>Начните бесплатно, подключайте больше по мере роста</h2>
+    <div class="grid2" style="max-width:800px">
+      <div class="plan"><h3>Бесплатно</h3><div class="price">0 ₼<small>навсегда</small></div>
+        <ul><li>Задачи, заметки, календарь</li><li>Финансы, привычки и цели</li><li>Веб, приложение и Telegram-бот</li><li>Базовая синхронизация</li></ul>
+        <a class="btn" href="#start">Начать бесплатно</a></div>
+      <div class="plan pro"><h3>Nexus Plus</h3><div class="price">Подписка<small>цену объявим к запуску</small></div>
+        <ul><li>Всё из бесплатного тарифа</li><li>Безлимитная синхронизация</li><li>ИИ-помощник</li><li>Готовые шаблоны</li><li>Аналитика по делам и деньгам</li></ul>
+        <a class="btn main" href="#start">Узнать первым</a></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="swot">
+  <div class="wrap">
+    <h2>SWOT-анализ проекта</h2>
+    <p class="lead">Честный разбор сильных сторон, точек роста и рисков All-in-One платформы от команды IT Step Academy (Баку, онлайн в облаке).</p>
+    <div class="grid2">
+      <div class="card swot-card s">
+        <h3>Сильные стороны <span class="swot-badge">Strengths</span></h3>
+        <ul class="swot-list">
+          <li><b>1. Большая команда из IT Step Academy:</b> у каждого своя роль (код, дизайн, тестирование, маркетинг), задачи идут параллельно.</li>
+          <li><b>2. Формат «всё в одном»:</b> заменяет 5–6 разных приложений (задачи, заметки, финансы, календарь, привычки).</li>
+          <li><b>3. Универсальность:</b> подходит любому человеку независимо от возраста, профессии и страны.</li>
+          <li><b>4. Модель Freemium:</b> базовый доступ бесплатный, поэтому людям легко попробовать продукт без риска.</li>
+          <li><b>5. Гибкость и настройка:</b> интерфейс подстраивается под простого пользователя или продвинутого.</li>
+        </ul>
+      </div>
+      <div class="card swot-card w">
+        <h3>Слабые стороны <span class="swot-badge">Weaknesses</span></h3>
+        <ul class="swot-list">
+          <li><b>1. Сложность координации:</b> большая команда на старте может тратить много времени на обсуждения и согласования.</li>
+          <li><b>2. Риск перегрузить интерфейс:</b> если впихнуть слишком много функций сразу, новичкам будет сложно разобраться.</li>
+          <li><b>3. Нет стартового бюджета на рекламу:</b> разработка идёт силами студентов без крупных инвестиций.</li>
+          <li><b>4. Длительная разработка:</b> сделать сразу веб, мобильное приложение и бота без багов — трудоёмкая задача.</li>
+          <li><b>5. Мало опыта в реальных продажах:</b> у команды сильная техническая база, но маркетинг и монетизацию нужно оттачивать на практике.</li>
+        </ul>
+      </div>
+      <div class="card swot-card o">
+        <h3>Возможности <span class="swot-badge">Opportunities</span></h3>
+        <ul class="swot-list">
+          <li><b>1. Запуск через комьюнити:</b> первыми пользователями могут стать одногруппники, студенты и преподаватели академии.</li>
+          <li><b>2. Внедрение ИИ-помощника:</b> автоматическая сортировка задач, сводки по расходам и умные напоминания.</li>
+          <li><b>3. Выход на международный рынок:</b> онлайн-формат позволяет быстро перевести ПО на другие языки и расти за пределы СНГ.</li>
+          <li><b>4. Партнёрства с учебными центрами и блогерами:</b> быстрое привлечение новых пользователей через обзоры и рекомендации.</li>
+          <li><b>5. Семейные и командные тарифы:</b> возможность зарабатывать на общих пространствах для семей и небольших рабочих групп.</li>
+        </ul>
+      </div>
+      <div class="card swot-card t">
+        <h3>Угрозы <span class="swot-badge">Threats</span></h3>
+        <ul class="swot-list">
+          <li><b>1. Крупные конкуренты:</b> на рынке уже есть сильные игроки (Notion, Todoist, Google Workspace и др.).</li>
+          <li><b>2. Нежелание людей переезжать:</b> пользователям бывает лень переносить свои старые записи и привычки из других программ.</li>
+          <li><b>3. Отказ от платной подписки:</b> часть аудитории может пользоваться только бесплатной версией и не покупать расширенную.</li>
+          <li><b>4. Выгорание или смена планов в команде:</b> если часть участников потеряет интерес или уйдёт на работу/другие проекты, темп упадёт.</li>
+          <li><b>5. Технические сбои и безопасность данных:</b> потеря данных пользователей или утечка сразу подорвёт доверие к продукту.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="team" class="alt">
+  <div class="wrap">
+    <h2>Мы делаем Nexus командой одногруппников</h2>
+    <p class="lead">Проект родился в IT Step Academy в Баку. Здесь мы обсуждаем архитектуру, тестируем идеи и собираем отзывы преподавателей и студентов.</p>
+    <div class="team">
+      <div><h3>Продукт</h3><p>Стратегия, приоритеты, координация.</p></div>
+      <div><h3>Разработка</h3><p>Frontend и Backend, интеграции.</p></div>
+      <div><h3>UI/UX-дизайн</h3><p>Удобный интерфейс и единый стиль.</p></div>
+      <div><h3>Бухгалтерия</h3><p>Отчёты, зарплаты, финансы проекта.</p></div>
+      <div><h3>Маркетинг и поддержка</h3><p>Контент, соцсети, общение с вами.</p></div>
+    </div>
+    <div class="road">
+      <div><b>Сейчас</b>Баку и Азербайджан: студенты и молодёжь</div>
+      <div><b>Дальше</b>Страны СНГ</div>
+      <div><b>Цель</b>Весь мир</div>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Связаться с менеджером</h2>
+    <p class="lead">Есть вопросы по проекту, партнёрству, семейным и командным тарифам или хотите протестировать Nexus раньше остальных? Напишите нам напрямую.</p>
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Прямые контакты</h3>
+        <p>Отвечаем в течение дня по вопросам сотрудничества, демонстрации продукта и отзывов.</p>
+        <div class="contact-actions">
+          <a class="btn main" href="https://t.me/nexus_manager" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="btn" href="mailto:manager@nexus-allinone.app">Написать на почту</a>
+        </div>
+        <p style="margin-top:16px; font-size:13px;">Замените ссылки на ваш реальный Telegram и Email перед публикацией.</p>
+      </div>
+      <div class="card">
+        <form id="contact-form">
+          <div class="field">
+            <label for="c-name">Ваше имя</label>
+            <input type="text" id="c-name" placeholder="Например, Анар" required>
+          </div>
+          <div class="field">
+            <label for="c-reach">Telegram или Email для ответа</label>
+            <input type="text" id="c-reach" placeholder="@username или you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="c-msg">Сообщение</label>
+            <textarea id="c-msg" placeholder="О чём хотите спросить или предложить сотрудничество?" required></textarea>
+          </div>
+          <button type="submit" class="btn main" style="width:100%">Отправить сообщение менеджеру</button>
+          <div id="contact-ok" class="status-msg" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="start" class="alt final">
+  <h2>Получите ранний доступ к Nexus</h2>
+  <p class="lead">Оставьте почту, и мы напишем в день запуска. Без спама.</p>
+  <form id="form">
+    <input type="email" id="email" placeholder="you@example.com" required aria-label="Электронная почта">
+    <button class="btn main">Получить доступ</button>
+  </form>
+  <div id="ok" class="status-msg" role="status"></div>
+</section>
+
+<footer>Nexus All in One · Сделано в IT Step Academy, Баку · <a href="#contact" style="color:var(--accent)">Связаться с менеджером</a></footer>
+
+<script>
+  document.getElementById('form').onsubmit = function (e) {
+    e.preventDefault();
+    const emailInput = document.getElementById('email');
+    document.getElementById('ok').textContent = 'Готово! Напишем на ' + emailInput.value + ' в день запуска.';
+    this.reset();
+  };
+
+  document.getElementById('contact-form').onsubmit = function (e) {
+    e.preventDefault();
+    const nameInput = document.getElementById('c-name');
+    const reachInput = document.getElementById('c-reach');
+    document.getElementById('contact-ok').textContent =
+      'Спасибо, ' + nameInput.value + '! Менеджер свяжется с вами (' + reachInput.value + ').';
+    this.reset();
+  };
+</script>
+</body>
+</html>
